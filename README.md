@@ -22,13 +22,42 @@ uv sync
 uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
 ```
 
+### macOS
+
+同じplaybookがmacOSでも動く．macOSではcommandとアプリを全て[Homebrew](https://brew.sh)で入れ，その一覧は`ansible/roles/homebrew/defaults/main.yaml`にある．
+
+```bash
+// System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys で Caps Lock を Control にする
+
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+ssh-keygen -t ed25519
+// register to GitHub
+git clone <this> .dotfiles
+
+cd .dotfiles
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH=$PATH:$HOME/.local/bin
+
+uv python install
+uv sync
+uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
+
+// login shellをfishにする
+echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+chsh -s /opt/homebrew/bin/fish
+```
+
+日本語入力はmozcの代わりにGoogle日本語入力(`google-japanese-ime` cask)を入れる．
+
 ## dependency更新
 
 `.deb`やarchiveからinstallするtoolのversionは`ansible/vars/versions.yaml`に集約している．`renovate` workflow(定期実行 + 手動dispatch)が`renovate.json5`のcustom regex managerを起動してそれを読み込み,GitHub releaseを監視してリリースがあればPRを作成する．
 
 `RENOVATE_TOKEN` secretにPAT(`repo`と`workflow` scope)が必要．
 
-ansibleは各commandの`--version`の出力と`ansible/vars/versions.yaml`を比較し，一致しない場合に再installする．
+ansibleは各commandの`--version`の出力と`ansible/vars/versions.yaml`を比較し，一致しない場合に再installする．macOSではHomebrewの最新版を入れるので，このversion固定はLinuxだけに効く．
 
 ## 日本語入力
 

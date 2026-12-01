@@ -1,16 +1,19 @@
 # fish
 - name: setup fish
   block:
-    - name: add fish ppa
-      apt_repository:
-        repo: ppa:fish-shell/release-3
-        state: present
+    - name: install fish on linux
+      when: ansible_system == 'Linux' # NOTE: the homebrew role installs it on macOS
+      block:
+        - name: add fish ppa
+          apt_repository:
+            repo: ppa:fish-shell/release-3
+            state: present
 
-    - name: apt install fish
-      apt:
-        name: fish
-        state: present
-        update_cache: true
+        - name: apt install fish
+          apt:
+            name: fish
+            state: present
+            update_cache: true
 
     - name: check .config/fish exists
       stat:

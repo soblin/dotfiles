@@ -9,19 +9,25 @@
       - "{{ lookup('env','HOME') }}/.cargo/bin"
       - "{{ lookup('env','HOME') }}/.bun/bin"
       - "{{ lookup('env','HOME') }}/.devcontainers/bin"
+      - /opt/homebrew/bin
   environment:
     PATH: "{{ ansible_env.PATH }}:{{ extra_paths | join(':') }}"
   roles:
     - role: init_snap
+      when: ansible_system == 'Linux'
+    - role: homebrew
+      when: ansible_system == 'Darwin'
     - role: xdg_base_directory
       tags: [for_devcontainer]
     - role: dot_rc
       tags: [for_devcontainer]
     - role: system_tools
     - role: terminal
+      when: ansible_system == 'Linux'
       tags: [not_for_wsl]
     - role: emacs
     - role: dev_tools
     - role: fonts
     - role: gui_tools
+      when: ansible_system == 'Linux'
       tags: [not_for_wsl]

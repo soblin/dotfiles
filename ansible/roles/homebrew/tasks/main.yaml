@@ -1,0 +1,29 @@
+# NOTE: Homebrew refuses to run as root, so every task here runs as the user
+- name: check brew command
+  become: false
+  ansible.builtin.command: which brew
+  register: which_brew
+  failed_when: which_brew.rc != 0
+  changed_when: false
+
+- name: brew install formulae
+  become: false
+  community.general.homebrew:
+    name: "{{ homebrew_formulae }}"
+    state: present
+    update_homebrew: true
+
+- name: brew install casks if not ci
+  when: not is_ci
+  become: false
+  community.general.homebrew_cask:
+    name: "{{ homebrew_casks }}"
+    state: present
+
+- name: check casks exist on ci
+  # NOTE: casks are large GUI apps, so ci only checks that each name resolves
+  when: is_ci
+  become: false
+  ansible.builtin.command: brew info --cask {{ item }}
+  loop: "{{ homebrew_casks }}"
+  changed_when: false

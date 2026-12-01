@@ -2,6 +2,7 @@
 - name: setup tmux
   block:
     - name: snap install tmux
+      when: ansible_system == 'Linux' # NOTE: the homebrew role installs it on macOS
       community.general.snap:
         name: tmux
         classic: true

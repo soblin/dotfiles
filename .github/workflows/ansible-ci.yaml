@@ -18,6 +18,9 @@ jobs:
       matrix:
         os: [ubuntu-22.04]
         playbook_opts: ["", "--tags for_devcontainer", "--skip-tags not_for_wsl"]
+        include:
+          - os: macos-latest
+            playbook_opts: ""
 
     steps:
       - name: checkout

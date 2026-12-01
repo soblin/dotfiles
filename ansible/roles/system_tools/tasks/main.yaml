@@ -1,20 +1,25 @@
-- name: install system commands
-  apt:
-    name:
-      - etckeeper
-      - git
-      - git-lfs
-      - curl
-      - tree
-      - direnv
-      - xclip
-      - xsel
-      - mlocate
-      - htop
-      - cmake
-      - g++
-      - unzip
-    state: present # NOTE: if not installed, install
+# NOTE: on macOS the homebrew role installs these commands
+- name: install system commands on linux
+  when: ansible_system == 'Linux'
+  block:
+    - name: install system commands
+      apt:
+        name:
+          - etckeeper
+          - git
+          - git-lfs
+          - curl
+          - tree
+          - direnv
+          - xclip
+          - xsel
+          - mlocate
+          - htop
+          - cmake
+          - g++
+          - unzip
+        state: present # NOTE: if not installed, install
+
+    - import_tasks: commands/btm.yaml
 
 - import_tasks: commands/tmux.yaml
-- import_tasks: commands/btm.yaml

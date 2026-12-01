@@ -1,0 +1,45 @@
+is_ci: false
+
+# NOTE: on macOS every command and app comes from Homebrew, so this is the
+# whole list of what the other roles install with apt/snap/deb on Linux.
+# Homebrew installs the latest release, so ansible/vars/versions.yaml pins
+# only the Linux side.
+homebrew_formulae:
+  # system_tools
+  - git
+  - git-lfs
+  - tree
+  - direnv
+  - htop
+  - cmake
+  - tmux
+  - tmux-mem-cpu-load
+  - bottom
+  # dev_tools
+  - fzf
+  - jq
+  - ripgrep
+  - fd
+  - bat
+  - difftastic
+  - lsd
+  - gh
+  - fish
+  - ghq
+  - peco
+  - act
+
+homebrew_casks:
+  # terminal
+  - wezterm
+  # emacs
+  - emacs
+  # dev_tools
+  - docker-desktop
+  # fonts
+  - font-fira-code
+  # gui_tools
+  - vlc
+  - flameshot
+  # japanese input (mozc on Linux)
+  - google-japanese-ime

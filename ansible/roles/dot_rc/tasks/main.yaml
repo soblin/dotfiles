@@ -10,6 +10,11 @@
     - .gitconfig
     - .config/peco
     - .config/wezterm
+
+- name: backup and symlink X11 files on linux
+  when: ansible_system == 'Linux'
+  include_tasks: _backup_and_symlink.yaml
+  with_items:
     - .config/autostart
     - .Xmodmap
 

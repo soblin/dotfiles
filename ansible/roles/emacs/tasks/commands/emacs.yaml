@@ -2,6 +2,7 @@
 - name: setup Emacs
   block:
     - name: snap install emacs
+      when: ansible_system == 'Linux' # NOTE: the homebrew role installs it on macOS
       community.general.snap:
         name:
           - emacs
