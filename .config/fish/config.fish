@@ -6,7 +6,10 @@ set -g theme_display_user no
 bass source ~/.profile
 bass source ~/.bashrc
 bass source ~/.bash_aliases
-eval (dircolors -c ~/.dircolors)
+# NOTE: dircolors is GNU coreutils, which macOS lacks
+if type -q dircolors
+    eval (dircolors -c ~/.dircolors)
+end
 
 set -g -x PATH /usr/local/bin $PATH
 set -g -x PATH ~/.local/bin $PATH

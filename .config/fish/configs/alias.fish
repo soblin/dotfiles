@@ -2,11 +2,14 @@ function psgrep
     ps aux | grep $argv[1] | grep -v grep
 end
 
-function pbcopy
-    set temp_file $(mktemp)
-    tmux save-buffer $temp_file
-    xsel -i -b <$temp_file
-    rm -rf $temp_file
+# NOTE: macOS has pbcopy, so define it only on Linux
+if test (uname) = Linux
+    function pbcopy
+        set temp_file $(mktemp)
+        tmux save-buffer $temp_file
+        xsel -i -b <$temp_file
+        rm -rf $temp_file
+    end
 end
 
 function e
@@ -29,15 +32,25 @@ function kill-emacs
 end
 
 function del
-    mv $argv ~/.local/share/Trash/files
+    if test (uname) = Darwin
+        mv $argv ~/.Trash
+    else
+        mv $argv ~/.local/share/Trash/files
+    end
 end
 
 function update
-    sudo apt update
-    sudo apt upgrade
-    sudo apt dist-upgrade
-    sudo apt autoremove
-    sudo apt clean
+    if test (uname) = Darwin
+        brew update
+        brew upgrade
+        brew cleanup
+    else
+        sudo apt update
+        sudo apt upgrade
+        sudo apt dist-upgrade
+        sudo apt autoremove
+        sudo apt clean
+    end
 end
 
 function apt-unlock
