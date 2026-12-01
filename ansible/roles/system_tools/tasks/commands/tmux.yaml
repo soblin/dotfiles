@@ -25,7 +25,7 @@
         src: "{{ (playbook_dir + '/../.tmux.conf') | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/.tmux.conf"
         state: link
-      when: not tmux_conf_exists.stat.exists
+      when: not (tmux_conf_exists.stat.islnk | default(false))
 
     - name: check .config/tmux exists
       stat:
@@ -45,7 +45,7 @@
         src: "{{ (playbook_dir + '/../.config/tmux') | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/.config/tmux"
         state: link
-      when: not config_tmux_d_exists.stat.exists
+      when: not (config_tmux_d_exists.stat.islnk | default(false))
 
     - name: create .config/tmux/plugin
       become: false

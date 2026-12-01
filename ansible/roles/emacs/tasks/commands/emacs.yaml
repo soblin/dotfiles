@@ -26,4 +26,4 @@
         src: "{{ (playbook_dir + '/../.emacs.d') | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/.emacs.d"
         state: link
-      when: not dot_emacs_d_exists.stat.exists
+      when: not (dot_emacs_d_exists.stat.islnk | default(false))
