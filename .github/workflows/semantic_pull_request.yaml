@@ -1,11 +1,17 @@
 name: semantic-pull-request
 
+# NOTE: GitHub blocks pull_request_target in public repositories by default,
+# and checking the title needs no secrets, so pull_request is enough
+# https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
       - synchronize
+
+permissions:
+  pull-requests: read
 
 jobs:
   semantic-pull-request:
