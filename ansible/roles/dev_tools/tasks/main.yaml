@@ -41,6 +41,8 @@
 
 - import_tasks: commands/pipx.yaml
 
+- import_tasks: commands/pre-commit.yaml
+
 - import_tasks: commands/devcontainer.yaml
 
 - import_tasks: commands/rust.yaml
