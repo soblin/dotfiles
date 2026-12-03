@@ -1,0 +1,10 @@
+# packages to install, keyed by package manager. Each manager runs only on
+# its OS, so a caller lists every manager the package needs and never checks
+# the OS itself:
+#   apt, snap: Linux (snaps are installed with --classic)
+#   brew, cask: macOS
+packages: {}
+
+# on ci, only check that the apt packages resolve instead of installing them.
+# casks are always only checked on ci because they are large GUI apps.
+ci_check_only: false

@@ -1,13 +1,15 @@
 # tmux
+- name: install tmux
+  include_role:
+    name: package
+  vars:
+    packages:
+      snap: [tmux]
+      # NOTE: tmux-mem-cpu-load is built from source below on linux
+      brew: [tmux, tmux-mem-cpu-load]
+
 - name: setup tmux
   block:
-    - name: snap install tmux
-      when: ansible_system == 'Linux' # NOTE: the homebrew role installs it on macOS
-      community.general.snap:
-        name: tmux
-        classic: true
-        state: present
-
     - name: check .tmux.conf exists
       stat:
         path: "{{ lookup('env', 'HOME') }}/.tmux.conf"

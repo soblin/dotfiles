@@ -1,6 +1,6 @@
 # nvidia-container
 - name: setup nvidia-container
-  when: not is_ci
+  when: ansible_system == 'Linux' and not is_ci
   block:
     - name: check nvidia-smi command
       ansible.builtin.command: which nvidia-smi

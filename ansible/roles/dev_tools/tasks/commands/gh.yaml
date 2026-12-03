@@ -1,4 +1,6 @@
-- name: setup gh command
+# gh
+- name: add gh apt repository on linux
+  when: ansible_system == 'Linux'
   block:
     - name: get gpg key
       ansible.builtin.get_url:
@@ -12,8 +14,10 @@
         filename: github-cli
         state: present
 
-    - name: install gh
-      apt:
-        name: gh
-        state: present
-        update_cache: true
+- name: install gh
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [gh]
+      brew: [gh]

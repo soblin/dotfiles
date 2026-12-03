@@ -1,0 +1,35 @@
+- name: apt install {{ packages.apt | join(', ') }}
+  when: ansible_system == 'Linux' and packages.apt is defined
+  apt:
+    name: "{{ packages.apt }}"
+    state: present
+  check_mode: "{{ is_ci and ci_check_only }}"
+
+- name: snap install {{ packages.snap | join(', ') }}
+  when: ansible_system == 'Linux' and packages.snap is defined
+  community.general.snap:
+    name: "{{ packages.snap }}"
+    classic: true
+    state: present
+
+# NOTE: Homebrew refuses to run as root
+- name: brew install {{ packages.brew | join(', ') }}
+  when: ansible_system == 'Darwin' and packages.brew is defined
+  become: false
+  community.general.homebrew:
+    name: "{{ packages.brew }}"
+    state: present
+
+- name: brew install --cask {{ packages.cask | join(', ') }}
+  when: ansible_system == 'Darwin' and packages.cask is defined and not is_ci
+  become: false
+  community.general.homebrew_cask:
+    name: "{{ packages.cask }}"
+    state: present
+
+- name: check casks exist on ci
+  when: ansible_system == 'Darwin' and packages.cask is defined and is_ci
+  become: false
+  ansible.builtin.command: brew info --cask {{ item }}
+  loop: "{{ packages.cask }}"
+  changed_when: false

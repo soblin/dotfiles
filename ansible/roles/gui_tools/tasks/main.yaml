@@ -1,20 +1,16 @@
-- name: install gui tools on baremetal
-  when: not is_ci
-  apt:
-    name:
-      - vlc
-      - simplescreenrecorder
-      - gparted
-      - flameshot
-    state: present
-
-- name: check gui tools installability on ci
-  when: is_ci
-  apt:
-    name:
-      - vlc
-      - simplescreenrecorder
-      - gparted
-      - flameshot
-    state: present
-  check_mode: true
+- name: install gui tools
+  include_role:
+    name: package
+  vars:
+    ci_check_only: true
+    packages:
+      apt:
+        - vlc
+        - simplescreenrecorder
+        - gparted
+        - flameshot
+      cask:
+        - vlc
+        - flameshot
+        # japanese input (mozc on Linux)
+        - google-japanese-ime

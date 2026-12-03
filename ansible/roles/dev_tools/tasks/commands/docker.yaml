@@ -1,4 +1,13 @@
-- name: setup docker
+- name: install docker
+  include_role:
+    name: package
+  vars:
+    packages:
+      cask: [docker-desktop]
+
+# NOTE: the installation on linux needs the docker apt repository
+- name: setup docker on linux
+  when: ansible_system == 'Linux'
   block:
     # apt
     - block:

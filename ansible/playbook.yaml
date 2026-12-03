@@ -3,6 +3,8 @@
   vars_files:
     - vars/versions.yaml
   vars:
+    # true on ci, where snapd may not exist and large packages are only checked
+    is_ci: false
     # directories where the commands installed by this playbook are placed
     extra_paths:
       - "{{ lookup('env','HOME') }}/.local/bin"
@@ -15,7 +17,7 @@
   roles:
     - role: init_snap
       when: ansible_system == 'Linux'
-    - role: homebrew
+    - role: init_homebrew
       when: ansible_system == 'Darwin'
     - role: xdg_base_directory
       tags: [for_devcontainer]
@@ -23,11 +25,9 @@
       tags: [for_devcontainer]
     - role: system_tools
     - role: terminal
-      when: ansible_system == 'Linux'
       tags: [not_for_wsl]
     - role: emacs
     - role: dev_tools
     - role: fonts
     - role: gui_tools
-      when: ansible_system == 'Linux'
       tags: [not_for_wsl]

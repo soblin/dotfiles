@@ -1,28 +1,17 @@
-# NOTE: on macOS the homebrew role installs Fira Code, and the Japanese fonts
-# are bundled with the OS
-- name: install fonts on linux
-  when: ansible_system == 'Linux'
-  block:
-    - name: install fonts if not ci
-      when: not is_ci
+# NOTE: macOS bundles Japanese fonts
+- name: install fonts
+  include_role:
+    name: package
+  vars:
+    ci_check_only: true
+    packages:
       apt:
-        name:
-          - fonts-powerline
-          - fonts-takao-gothic
-          - fonts-takao-pgothic
-          - fonts-firacode
-        state: present
-
-    - name: check fonts installability on ci
-      when: is_ci
-      apt:
-        name:
-          - fonts-powerline
-          - fonts-takao-gothic
-          - fonts-takao-pgothic
-          - fonts-firacode
-        state: present
-      check_mode: true
+        - fonts-powerline
+        - fonts-takao-gothic
+        - fonts-takao-pgothic
+        - fonts-firacode
+      cask:
+        - font-fira-code
 
 - name: install Moralerspace font
   when: not is_ci # this font file is large

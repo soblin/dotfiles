@@ -24,7 +24,23 @@ uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
 
 ### macOS
 
-同じplaybookがmacOSでも動く．macOSではcommandとアプリを全て[Homebrew](https://brew.sh)で入れ，その一覧は`ansible/roles/homebrew/defaults/main.yaml`にある．
+同じplaybookがmacOSでも動く．macOSではcommandとアプリを全て[Homebrew](https://brew.sh)で入れる．
+
+## パッケージの追加
+
+`package` roleをincludeして，package managerごとにパッケージ名を書く．`apt`と`snap`はLinux，`brew`と`cask`はmacOSでだけ実行されるので，呼び出し側はOSを意識しなくてよい．
+
+```yaml
+- name: install peco
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [peco]
+      brew: [peco]
+```
+
+CIでaptのパッケージを実際には入れずに入手可能かだけ確かめる場合は`ci_check_only: true`を付ける．caskはCIでは常に存在確認だけを行う．
 
 ```bash
 // System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys で Caps Lock を Control にする
