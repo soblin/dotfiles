@@ -4,6 +4,8 @@
 
 ## セットアップ
 
+### Ubuntu
+
 ```bash
 // change XKBOPTIONS to "ctrl:nocaps" in /etc/default/keyboard, and reboot
 
@@ -24,43 +26,7 @@ uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
 
 ### macOS
 
-同じplaybookがmacOSでも動く．macOSではcommandとアプリを全て[Homebrew](https://brew.sh)で入れる．
-
-## パッケージの追加
-
-`package` roleをincludeして，package managerごとにパッケージ名を書く．`apt`と`snap`はLinux，`brew`と`cask`はmacOSでだけ実行されるので，呼び出し側はOSを意識しなくてよい．
-
-```yaml
-- name: install peco
-  include_role:
-    name: package
-  vars:
-    packages:
-      apt: [peco]
-      brew: [peco]
-```
-
-GitHub releaseからversionを固定して入れる場合は`binary`(archiveを展開して`~/.local/bin`に置く)か`deb`を使う．どちらもLinuxでだけ実行され，`<name> --version`が`version`と一致すればskipする．項目の一覧は`ansible/roles/package/defaults/main.yaml`にある．
-
-```yaml
-- name: install ghq
-  include_role:
-    name: package
-  vars:
-    packages:
-      brew: [ghq]
-      binary:
-        - name: ghq
-          version: "{{ versions.ghq.version }}"
-          url: https://github.com/x-motemen/ghq/releases/download/{{ versions.ghq.version }}/ghq_linux_amd64.zip
-          path: ghq_linux_amd64/ghq # archive内のcommandのpath(省略時はname)
-```
-
-CIでaptのパッケージを実際には入れずに入手可能かだけ確かめる場合は`ci_check_only: true`を付ける．caskはCIでは常に存在確認だけを行う．
-
 ```bash
-// System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys で Caps Lock を Control にする
-
 xcode-select --install
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -76,20 +42,11 @@ uv python install
 uv sync
 uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
 
-// login shellをfishにする
 echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
 chsh -s /opt/homebrew/bin/fish
 ```
 
-## dependency更新
-
-`.deb`やarchiveからinstallするtoolのversionは`ansible/vars/versions.yaml`に集約している．`renovate` workflow(定期実行 + 手動dispatch)が`renovate.json5`のcustom regex managerを起動してそれを読み込み,GitHub releaseを監視してリリースがあればPRを作成する．
-
-`RENOVATE_TOKEN` secretにPAT(`repo`と`workflow` scope)が必要．
-
-ansibleは各commandの`--version`の出力と`ansible/vars/versions.yaml`を比較し，一致しない場合に再installする．macOSではHomebrewの最新版を入れるので，このversion固定はLinuxだけに効く．
-
-## 日本語入力
+## 日本語入力(Ubuntu)
 
 [mozc](./docs/mozc/README.md)
 
