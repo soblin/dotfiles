@@ -35,7 +35,6 @@
         state: link
       when: (not fish_config_exists.stat.exists) or (not fish_config_exists.stat.islnk)
 
-    # TODO: tmux-mem-cpu-load
     # NOTE: fisher skips a plugin that it fails to download and still exits 0.
     # It also rewrites fish_plugins without that plugin, so a rerun would not
     # install it. Fail instead, and restore fish_plugins for the retry.
