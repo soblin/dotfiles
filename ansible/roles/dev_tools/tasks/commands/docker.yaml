@@ -1,10 +1,4 @@
-- name: install docker
-  include_role:
-    name: package
-  vars:
-    packages:
-      cask: [docker-desktop]
-
+# NOTE: docker-desktop is not installed on macOS because its installation fails
 # NOTE: the installation on linux needs the docker apt repository
 - name: setup docker on linux
   when: ansible_system == 'Linux'
