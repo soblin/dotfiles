@@ -1,0 +1,18 @@
+# pre-commit (requires pipx.yaml)
+- name: check pre-commit command
+  ansible.builtin.command: which pre-commit
+  register: which_pre_commit
+  failed_when: false
+  changed_when: false
+
+- name: install pre-commit with pipx
+  become: false
+  when: which_pre_commit.rc != 0
+  # use the full path: ~/.local/bin may not be on PATH right after pipx setup
+  ansible.builtin.command: "{{ lookup('env','HOME') }}/.local/bin/pipx install pre-commit"
+  args:
+    creates: "{{ lookup('env','HOME') }}/.local/bin/pre-commit"
+
+- name: verify pre-commit command
+  ansible.builtin.command: which pre-commit
+  changed_when: false
