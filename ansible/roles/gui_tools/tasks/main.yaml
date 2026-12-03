@@ -12,5 +12,3 @@
       cask:
         - vlc
         - flameshot
-        # japanese input (mozc on Linux)
-        - google-japanese-ime

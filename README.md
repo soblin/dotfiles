@@ -81,8 +81,6 @@ echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
 chsh -s /opt/homebrew/bin/fish
 ```
 
-日本語入力はmozcの代わりにGoogle日本語入力(`google-japanese-ime` cask)を入れる．
-
 ## dependency更新
 
 `.deb`やarchiveからinstallするtoolのversionは`ansible/vars/versions.yaml`に集約している．`renovate` workflow(定期実行 + 手動dispatch)が`renovate.json5`のcustom regex managerを起動してそれを読み込み,GitHub releaseを監視してリリースがあればPRを作成する．
