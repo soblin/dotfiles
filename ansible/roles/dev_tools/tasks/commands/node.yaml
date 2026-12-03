@@ -1,0 +1,50 @@
+# node, npx
+- name: check node/npx command
+  ansible.builtin.shell: which node && which npx
+  register: which_node
+  failed_when: false
+  changed_when: false
+
+- name: setup node(ubuntu)
+  become: true
+  when: ansible_system == 'Linux' and which_node.rc != 0
+  block:
+    # from https://qiita.com/cointoss1973/items/c000c4f84ae4b0c166b5
+    # bootstrap node/npm from apt only to install `n`
+    - name: install bootstrap nodejs and npm
+      ansible.builtin.apt:
+        name:
+          - nodejs
+          - npm
+        state: present
+        update_cache: true
+
+    - name: install n
+      community.general.npm:
+        name: n
+        global: true
+
+    # installs node/npm/npx into /usr/local/bin
+    - name: install node LTS with n
+      ansible.builtin.command: n lts
+      args:
+        creates: /usr/local/bin/node
+
+    - name: purge bootstrap nodejs and npm
+      ansible.builtin.apt:
+        name:
+          - nodejs
+          - npm
+        state: absent
+        purge: true
+
+# the node formula provides node, npm and npx
+- name: setup node(macos)
+  when: ansible_system == 'Darwin' and which_node.rc != 0
+  community.general.homebrew:
+    name: node
+    state: present
+
+- name: verify node/npx command
+  ansible.builtin.shell: which node && which npx
+  changed_when: false
