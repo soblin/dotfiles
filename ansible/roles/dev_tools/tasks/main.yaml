@@ -47,4 +47,6 @@
 
 - import_tasks: commands/bun.yaml
 
+- import_tasks: commands/node.yaml
+
 - import_tasks: commands/claude.yaml
