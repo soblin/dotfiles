@@ -19,6 +19,11 @@ end
 set -g -x PATH /usr/local/bin $PATH
 set -g -x PATH ~/.local/bin $PATH
 
+# NOTE: Docker Desktop installs its CLI tools here on macOS
+if test (uname) = Darwin; and test -d ~/.docker/bin
+    fish_add_path --global --append --path ~/.docker/bin
+end
+
 # https://gist.github.com/dfrommi/453f4e2c6635d2965802ac84b88519f5
 for file in (find $HOME/.config/fish/configs/ -path "*.fish" -type f -mindepth 1 -maxdepth 1 2> /dev/null)
     builtin source $file 2>/dev/null
