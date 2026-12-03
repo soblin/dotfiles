@@ -4,6 +4,8 @@
 
 ## セットアップ
 
+### Ubuntu
+
 ```bash
 // change XKBOPTIONS to "ctrl:nocaps" in /etc/default/keyboard, and reboot
 
@@ -22,15 +24,28 @@ uv sync
 uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
 ```
 
-## dependency更新
+### macOS
 
-`.deb`やarchiveからinstallするtoolのversionは`ansible/vars/versions.yaml`に集約している．`renovate` workflow(定期実行 + 手動dispatch)が`renovate.json5`のcustom regex managerを起動してそれを読み込み,GitHub releaseを監視してリリースがあればPRを作成する．
+```bash
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+ssh-keygen -t ed25519
+// register to GitHub
+git clone <this> .dotfiles
 
-`RENOVATE_TOKEN` secretにPAT(`repo`と`workflow` scope)が必要．
+cd .dotfiles
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH=$PATH:$HOME/.local/bin
 
-ansibleは各commandの`--version`の出力と`ansible/vars/versions.yaml`を比較し，一致しない場合に再installする．
+uv python install
+uv sync
+uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
+```
 
-## 日本語入力
+login shellはmacOS標準のzshのままにする．Ubuntuの`.profile`/`.bashrc`の代わりに`.zprofile`/`.zshrc`をsymlinkし，aliasは`.bash_aliases`と`.config/rcs/*.rc`をbashと共有する．tmuxの中ではUbuntuと同じくfishを使う．
+
+## 日本語入力(Ubuntu)
 
 [mozc](./docs/mozc/README.md)
 

@@ -4,12 +4,15 @@ function psgrep() {
     ps aux | grep "$1" | grep -v grep
 }
 
-function pbcopy() {
-    temp_file=`mktemp`
-    tmux save-buffer $temp_file
-    xsel -i -b < $temp_file
-    rm -rf $temp_file
-}
+# NOTE: macOS has pbcopy, so define it only on Linux
+if [ "$(uname)" = Linux ]; then
+    function pbcopy() {
+        temp_file=`mktemp`
+        tmux save-buffer $temp_file
+        xsel -i -b < $temp_file
+        rm -rf $temp_file
+    }
+fi
 
 function e() {
     if ! emacsclient -nw $@; then
@@ -31,15 +34,25 @@ function kill-emacs() {
 }
 
 function del() {
-    mv $@ ~/.local/share/Trash/files
+    if [ "$(uname)" = Darwin ]; then
+        mv $@ ~/.Trash
+    else
+        mv $@ ~/.local/share/Trash/files
+    fi
 }
 
 function update() {
-    sudo apt update
-    sudo apt upgrade
-    sudo apt dist-upgrade
-    sudo apt autoremove
-    sudo apt clean
+    if [ "$(uname)" = Darwin ]; then
+        brew update
+        brew upgrade
+        brew cleanup
+    else
+        sudo apt update
+        sudo apt upgrade
+        sudo apt dist-upgrade
+        sudo apt autoremove
+        sudo apt clean
+    fi
 }
 
 function apt-unlock() {

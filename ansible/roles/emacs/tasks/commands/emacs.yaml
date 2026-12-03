@@ -1,13 +1,14 @@
 # emacs
+- name: install emacs
+  include_role:
+    name: package
+  vars:
+    packages:
+      snap: [emacs]
+      cask: [emacs]
+
 - name: setup Emacs
   block:
-    - name: snap install emacs
-      community.general.snap:
-        name:
-          - emacs
-        classic: true
-        state: present
-
     - name: check .emacs.d exists
       stat:
         path: "{{ lookup('env', 'HOME') }}/.emacs.d"
@@ -26,4 +27,4 @@
         src: "{{ (playbook_dir + '/../.emacs.d') | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/.emacs.d"
         state: link
-      when: not dot_emacs_d_exists.stat.exists
+      when: not (dot_emacs_d_exists.stat.islnk | default(false))

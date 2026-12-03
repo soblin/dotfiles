@@ -1,17 +1,20 @@
 # fish
+- name: add fish ppa on linux
+  when: ansible_system == 'Linux'
+  apt_repository:
+    repo: ppa:fish-shell/release-3
+    state: present
+
+- name: install fish
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [fish]
+      brew: [fish]
+
 - name: setup fish
   block:
-    - name: add fish ppa
-      apt_repository:
-        repo: ppa:fish-shell/release-3
-        state: present
-
-    - name: apt install fish
-      apt:
-        name: fish
-        state: present
-        update_cache: true
-
     - name: check .config/fish exists
       stat:
         path: "{{ lookup('env', 'HOME') }}/.config/fish"

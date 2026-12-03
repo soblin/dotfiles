@@ -1,0 +1,20 @@
+# packages to install, keyed by package manager. Each manager runs only on
+# its OS, so a caller lists every manager the package needs and never checks
+# the OS itself:
+#   apt, snap: Linux (snaps are installed with --classic)
+#   brew, cask: macOS
+#   binary, deb: Linux, from a release URL pinned to a version. Each item is
+#     name:          the command, which `<name> --version` must report
+#     version:       the pinned version ("v" prefix is ignored)
+#     url:           the archive (binary) or .deb (deb) to download
+#     version_regex: how to find the version in `<name> --version`
+#                    (default: semver)
+#   binary only:
+#     path:          the command's path in the archive (default: name),
+#                    copied to ~/.local/bin/<name>
+#     files:         other files to copy from the archive, as {src, dest}
+packages: {}
+
+# on ci, only check that the apt packages resolve instead of installing them.
+# casks are always only checked on ci because they are large GUI apps.
+ci_check_only: false

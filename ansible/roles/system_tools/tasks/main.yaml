@@ -1,20 +1,29 @@
 - name: install system commands
-  apt:
-    name:
-      - etckeeper
-      - git
-      - git-lfs
-      - curl
-      - tree
-      - direnv
-      - xclip
-      - xsel
-      - mlocate
-      - htop
-      - cmake
-      - g++
-      - unzip
-    state: present # NOTE: if not installed, install
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt:
+        - etckeeper
+        - git
+        - git-lfs
+        - curl
+        - tree
+        - direnv
+        - xclip
+        - xsel
+        - mlocate
+        - htop
+        - cmake
+        - g++
+        - unzip
+      brew:
+        - git
+        - git-lfs
+        - tree
+        - direnv
+        - htop
+        - cmake
 
 - import_tasks: commands/tmux.yaml
 - import_tasks: commands/btm.yaml

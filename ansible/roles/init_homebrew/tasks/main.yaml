@@ -1,0 +1,12 @@
+# NOTE: Homebrew refuses to run as root
+- name: check brew command
+  become: false
+  ansible.builtin.command: which brew
+  register: which_brew
+  failed_when: which_brew.rc != 0
+  changed_when: false
+
+- name: update homebrew
+  become: false
+  community.general.homebrew:
+    update_homebrew: true

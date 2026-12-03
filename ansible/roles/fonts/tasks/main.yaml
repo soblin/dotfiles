@@ -1,29 +1,26 @@
-- name: install fonts if not ci
-  when: not is_ci
-  apt:
-    name:
-      - fonts-powerline
-      - fonts-takao-gothic
-      - fonts-takao-pgothic
-      - fonts-firacode
-    state: present
-
-- name: check fonts installability on ci
-  when: is_ci
-  apt:
-    name:
-      - fonts-powerline
-      - fonts-takao-gothic
-      - fonts-takao-pgothic
-      - fonts-firacode
-    state: present
-  check_mode: true
+# NOTE: macOS bundles Japanese fonts
+- name: install fonts
+  include_role:
+    name: package
+  vars:
+    ci_check_only: true
+    packages:
+      apt:
+        - fonts-powerline
+        - fonts-takao-gothic
+        - fonts-takao-pgothic
+        - fonts-firacode
+      cask:
+        - font-fira-code
 
 - name: install Moralerspace font
   when: not is_ci # this font file is large
+  # NOTE: ~/Library/Fonts on macOS is owned by the user
+  become: "{{ ansible_system == 'Linux' }}"
   vars:
     moralerspace_version: "{{ versions.moralerspace.version }}"
-    moralerspace_dir: "/usr/local/share/fonts/MoralerspaceHW_{{ moralerspace_version }}"
+    fonts_dir: "{{ '/usr/local/share/fonts' if ansible_system == 'Linux' else lookup('env', 'HOME') + '/Library/Fonts' }}"
+    moralerspace_dir: "{{ fonts_dir }}/MoralerspaceHW_{{ moralerspace_version }}"
   block:
     - name: check Moralerspace font is installed
       ansible.builtin.stat:
@@ -44,7 +41,7 @@
         - name: unarchive Moralerspace zip file
           ansible.builtin.unarchive:
             src: /tmp/MoralerspaceHW_{{ moralerspace_version }}.zip
-            dest: /usr/local/share/fonts/
+            dest: "{{ fonts_dir }}/"
             include:
               - MoralerspaceHW_{{ moralerspace_version }}/MoralerspaceNeonHW-Regular.ttf
               - MoralerspaceHW_{{ moralerspace_version }}/MoralerspaceNeonHW-Bold.ttf
@@ -52,8 +49,14 @@
               - MoralerspaceHW_{{ moralerspace_version }}/MoralerspaceNeonHW-BoldItalic.ttf
 
         - name: update cache after Moralerspace
+          when: ansible_system == 'Linux'
           ansible.builtin.shell: fc-cache -vf
 
+    - name: verify Moralerspace font file exists
+      ansible.builtin.command: test -f {{ moralerspace_dir }}/MoralerspaceNeonHW-Regular.ttf
+      changed_when: false
+
     - name: verify Moralerspace font is available
+      when: ansible_system == 'Linux'
       ansible.builtin.shell: fc-list | grep -q "Moralerspace Neon HW"
       changed_when: false

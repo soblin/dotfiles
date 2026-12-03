@@ -1,2 +1,6 @@
-export EDITOR=$(which emacs)
-eval "$(direnv hook bash)"
+export EDITOR=$(command -v emacs)
+if [ -n "$ZSH_VERSION" ]; then
+    eval "$(direnv hook zsh)"
+else
+    eval "$(direnv hook bash)"
+fi

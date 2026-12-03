@@ -1,12 +1,16 @@
 # fd
-- name: setup fd command
-  block:
-    - name: apt install fd-find
-      apt:
-        name:
-          - fd-find
-        state: present
+- name: install fd
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [fd-find]
+      brew: [fd]
 
+# NOTE: ubuntu names the command "fdfind"
+- name: symlink fdfind to fd on linux
+  when: ansible_system == 'Linux'
+  block:
     - name: locate fdfind
       ansible.builtin.command: which fdfind
       register: which_fdfind
@@ -20,6 +24,6 @@
         dest: "{{ lookup('env','HOME') }}/.local/bin/fd"
         state: link
 
-    - name: verify fd command
-      ansible.builtin.command: which fd
-      changed_when: false
+- name: verify fd command
+  ansible.builtin.command: which fd
+  changed_when: false

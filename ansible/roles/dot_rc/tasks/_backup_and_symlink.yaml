@@ -17,4 +17,4 @@
         src: "{{ (playbook_dir + '/../' + item) | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/{{ item }}"
         state: link
-      when: not item_exists.stat.exists
+      when: not (item_exists.stat.islnk | default(false))

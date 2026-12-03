@@ -3,16 +3,22 @@
   vars_files:
     - vars/versions.yaml
   vars:
+    # true on ci, where snapd may not exist and large packages are only checked
+    is_ci: false
     # directories where the commands installed by this playbook are placed
     extra_paths:
       - "{{ lookup('env','HOME') }}/.local/bin"
       - "{{ lookup('env','HOME') }}/.cargo/bin"
       - "{{ lookup('env','HOME') }}/.bun/bin"
       - "{{ lookup('env','HOME') }}/.devcontainers/bin"
+      - /opt/homebrew/bin
   environment:
     PATH: "{{ ansible_env.PATH }}:{{ extra_paths | join(':') }}"
   roles:
     - role: init_snap
+      when: ansible_system == 'Linux'
+    - role: init_homebrew
+      when: ansible_system == 'Darwin'
     - role: xdg_base_directory
       tags: [for_devcontainer]
     - role: dot_rc

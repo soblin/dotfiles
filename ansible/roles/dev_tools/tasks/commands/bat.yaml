@@ -1,12 +1,16 @@
 # bat
-- name: setup bat command
-  block:
-    - name: apt install bat
-      apt:
-        name:
-          - bat
-        state: present
+- name: install bat
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [bat]
+      brew: [bat]
 
+# NOTE: ubuntu names the command "batcat"
+- name: symlink batcat to bat on linux
+  when: ansible_system == 'Linux'
+  block:
     - name: locate batcat
       ansible.builtin.command: which batcat
       register: which_batcat
@@ -20,6 +24,6 @@
         dest: "{{ lookup('env','HOME') }}/.local/bin/bat"
         state: link
 
-    - name: verify bat command
-      ansible.builtin.command: which bat
-      changed_when: false
+- name: verify bat command
+  ansible.builtin.command: which bat
+  changed_when: false

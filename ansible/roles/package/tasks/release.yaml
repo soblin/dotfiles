@@ -1,0 +1,63 @@
+# install `release` (an item of packages.binary or packages.deb) unless the
+# pinned version is already installed. release_kind is "binary" or "deb".
+- name: check {{ release.name }} version
+  ansible.builtin.command: "{{ release.name }} --version"
+  register: release_current
+  failed_when: false
+  changed_when: false
+
+- name: install {{ release.name }} {{ release.version }}
+  vars:
+    release_regex: "{{ release.version_regex | default('[0-9]+\\.[0-9]+\\.[0-9]+') }}"
+    release_installed: "{{ release_current.stdout | default('') | regex_search(release_regex) }}"
+  when: release_installed != (release.version | regex_replace('^v', ''))
+  block:
+    - name: dpkg install {{ release.name }}
+      when: release_kind == 'deb'
+      apt:
+        deb: "{{ release.url }}"
+        state: present
+
+    - name: install {{ release.name }} from archive
+      when: release_kind == 'binary'
+      become: false
+      vars:
+        # NOTE: the version is in the path because get_url does not
+        # re-download when dest already exists
+        release_dir: /tmp/{{ release.name }}-{{ release.version }}
+      block:
+        - name: create download dir of {{ release.name }}
+          file:
+            path: "{{ release_dir }}/extract"
+            state: directory
+
+        - name: download {{ release.name }}
+          ansible.builtin.get_url:
+            url: "{{ release.url }}"
+            dest: "{{ release_dir }}/{{ release.url | basename }}"
+
+        - name: unarchive {{ release.name }}
+          ansible.builtin.unarchive:
+            src: "{{ release_dir }}/{{ release.url | basename }}"
+            dest: "{{ release_dir }}/extract"
+
+        - name: install {{ release.name }} to ~/.local/bin
+          copy:
+            src: "{{ release_dir }}/extract/{{ release.path | default(release.name) }}"
+            dest: "{{ lookup('env','HOME') }}/.local/bin/{{ release.name }}"
+            mode: "0755"
+
+        - name: install other files of {{ release.name }}
+          copy:
+            src: "{{ release_dir }}/extract/{{ item.src }}"
+            dest: "{{ item.dest }}"
+            mode: "0644"
+          loop: "{{ release.files | default([]) }}"
+
+- name: verify {{ release.name }} version
+  vars:
+    release_regex: "{{ release.version_regex | default('[0-9]+\\.[0-9]+\\.[0-9]+') }}"
+  ansible.builtin.command: "{{ release.name }} --version"
+  register: release_verified
+  changed_when: false
+  failed_when: (release_verified.stdout | regex_search(release_regex)) != (release.version | regex_replace('^v', ''))

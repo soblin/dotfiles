@@ -1,11 +1,17 @@
 - name: install development commands
-  apt:
-    name:
-#      - ninja-build
-      - fzf
-      - jq
-      - ripgrep
-    state: present
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt:
+        #      - ninja-build
+        - fzf
+        - jq
+        - ripgrep
+      brew:
+        - fzf
+        - jq
+        - ripgrep
 
 #- import_tasks: commands/ccache.yaml
 

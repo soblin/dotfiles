@@ -1,5 +1,8 @@
 # peco
-- name: apt install peco
-  apt:
-    name:
-      - peco
+- name: install peco
+  include_role:
+    name: package
+  vars:
+    packages:
+      apt: [peco]
+      brew: [peco]
