@@ -80,7 +80,7 @@
   :bind (:map  tabnine-completion-map
                ("TAB" . nil)
                ("<tab>" . nil))
-  :init
+  :config
   (tabnine-start-process)
   (global-tabnine-mode +1))
 

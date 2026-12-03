@@ -25,6 +25,16 @@
 (when (boundp 'native-comp-async-report-warnings-errors)
   (setq native-comp-async-report-warnings-errors nil))
 
+;;; macOS: the libgccjit bundled with Emacs.app derives `-mmacosx-version-min'
+;;; from the Darwin kernel version (Darwin 27 -> 18.0), which clang rejects, so
+;;; every native compilation fails. Pass the real macOS version instead.
+(when (and (eq system-type 'darwin) (featurep 'native-compile))
+  (with-eval-after-load 'comp
+    (let ((ver (string-trim (shell-command-to-string "sw_vers -productVersion"))))
+      (when (string-match-p "\\`[0-9]+\\(\\.[0-9]+\\)*\\'" ver)
+        (add-to-list 'native-comp-driver-options
+                     (concat "-mmacosx-version-min=" ver))))))
+
 
 ;;; straight.el
 ;;; - https://github.com/radian-software/straight.el/blob/644ba036611d5952ec49f1a8abfb6851c19ac86a/README.md?plain=1#L194-L220
