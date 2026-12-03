@@ -36,9 +36,30 @@
       when: (not fish_config_exists.stat.exists) or (not fish_config_exists.stat.islnk)
 
     # TODO: tmux-mem-cpu-load
+    # NOTE: fisher skips a plugin that it fails to download and still exits 0.
+    # It also rewrites fish_plugins without that plugin, so a rerun would not
+    # install it. Fail instead, and restore fish_plugins for the retry.
     - name: install plugins from fish_plugins file
       become: false
-      ansible.builtin.shell: >-
-        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update
+      ansible.builtin.shell: |
+        set plugins_file $__fish_config_dir/fish_plugins
+        set original (cat $plugins_file)
+        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+        or exit 1
+        fisher update
+        set missing
+        for plugin in (string lower -- (string match --regex -- '^[^\s]+$' $original))
+            contains -- $plugin $_fisher_plugins
+            or set --append missing $plugin
+        end
+        if set --query missing[1]
+            printf '%s\n' $original >$plugins_file
+            echo "fisher failed to install: $missing" >&2
+            exit 1
+        end
       args:
         executable: fish
+      register: fisher_result
+      until: fisher_result is succeeded
+      retries: 3
+      delay: 10
