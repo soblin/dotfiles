@@ -40,6 +40,22 @@ uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
       brew: [peco]
 ```
 
+GitHub releaseからversionを固定して入れる場合は`binary`(archiveを展開して`~/.local/bin`に置く)か`deb`を使う．どちらもLinuxでだけ実行され，`<name> --version`が`version`と一致すればskipする．項目の一覧は`ansible/roles/package/defaults/main.yaml`にある．
+
+```yaml
+- name: install ghq
+  include_role:
+    name: package
+  vars:
+    packages:
+      brew: [ghq]
+      binary:
+        - name: ghq
+          version: "{{ versions.ghq.version }}"
+          url: https://github.com/x-motemen/ghq/releases/download/{{ versions.ghq.version }}/ghq_linux_amd64.zip
+          path: ghq_linux_amd64/ghq # archive内のcommandのpath(省略時はname)
+```
+
 CIでaptのパッケージを実際には入れずに入手可能かだけ確かめる場合は`ci_check_only: true`を付ける．caskはCIでは常に存在確認だけを行う．
 
 ```bash
