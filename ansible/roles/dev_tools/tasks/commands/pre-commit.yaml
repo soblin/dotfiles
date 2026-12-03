@@ -8,6 +8,11 @@
 - name: install pre-commit with pipx
   become: false
   when: which_pre_commit.rc != 0
+  # NOTE: pin the bin dir to ~/.local/bin (in the playbook's PATH). The GitHub runner's
+  #       preinstalled pipx sets PIPX_BIN_DIR=/opt/pipx_bin, which is not on PATH.
+  #       `pipx ensurepath` does not help: it only edits shell rc files.
+  environment:
+    PIPX_BIN_DIR: "{{ lookup('env','HOME') }}/.local/bin"
   ansible.builtin.command: pipx install pre-commit
   args:
     creates: "{{ lookup('env','HOME') }}/.local/bin/pre-commit"
