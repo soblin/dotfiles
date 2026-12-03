@@ -1,10 +1,27 @@
 # tmux
-- name: install tmux
+- name: check tmux command
+  ansible.builtin.command: which tmux
+  register: which_tmux
+  failed_when: false
+  changed_when: false
+
+# NOTE: snap provides a newer tmux (3.8) than apt
+# NOTE: run snap directly instead of community.general.snap. With state: present the
+#       module parses `snap info` output without checking its exit code, so a failed
+#       `snap info` (e.g. a transient store error on CI) ends in IndexError.
+- name: snap install tmux
+  when: ansible_system == 'Linux' and which_tmux.rc != 0
+  ansible.builtin.command: snap install tmux --classic
+  args:
+    creates: /snap/bin/tmux
+
+- name: install tmux(macos)
   include_role:
     name: package
   vars:
     packages:
-      snap: [tmux]
+      # NOTE: not gated by `which tmux`, so tmux-mem-cpu-load is still installed
+      #       when tmux already exists
       # NOTE: tmux-mem-cpu-load is built from source below on linux
       brew: [tmux, tmux-mem-cpu-load]
 
