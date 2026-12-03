@@ -1,0 +1,16 @@
+# claude code (native installer)
+- name: check claude command
+  ansible.builtin.command: which claude
+  register: which_claude
+  failed_when: false
+  changed_when: false
+
+- name: setup claude
+  become: false
+  when: which_claude.rc != 0
+  block:
+    - name: install claude
+      ansible.builtin.shell: >-
+        curl -fsSL https://claude.ai/install.sh | bash
+      args:
+        creates: "{{ lookup('env','HOME') }}/.local/bin/claude"
