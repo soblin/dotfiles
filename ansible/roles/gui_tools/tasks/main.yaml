@@ -11,4 +11,4 @@
         - flameshot
       cask:
         - vlc
-        - flameshot
+#        - flameshot
