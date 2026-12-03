@@ -11,7 +11,6 @@ for file in ~/.profile ~/.bash_aliases
         bass source $file
     end
 end
-
 # NOTE: dircolors is GNU coreutils, which macOS lacks
 if type -q dircolors
     eval (dircolors -c ~/.dircolors)
