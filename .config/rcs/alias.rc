@@ -22,11 +22,8 @@ function e() {
 }
 
 function egui() { # // cspell:disable-line
-    nump=`ps aux | grep "emacs --daemon" | wc -l`
-    if [ $nump -lt 2 ]; then
-        emacs --daemon
-    fi
-    emacsclient --create-frame $@ &
+    # NOTE: --alternate-editor='' starts a daemon only when none is running
+    emacsclient --create-frame --alternate-editor='' "$@" &
 }
 
 function kill-emacs() {

@@ -20,11 +20,8 @@ function e
 end
 
 function egui # // cspell:disable-line
-    set nump $(ps aux | grep "emacs" | grep "daemon" | wc -l)
-    if test $nump -lt 1
-        emacs --daemon
-    end
-    emacsclient --create-frame $argv &
+    # NOTE: --alternate-editor='' starts a daemon only when none is running
+    emacsclient --create-frame --alternate-editor='' $argv &
 end
 
 function kill-emacs
