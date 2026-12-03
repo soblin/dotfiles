@@ -3,12 +3,15 @@ set -U theme_display_cmd_duration no
 set -g theme_display_hostname no
 set -g theme_display_user no
 
-# NOTE: ~/.profile and ~/.bashrc are linked only on Linux
-for file in ~/.profile ~/.bashrc ~/.bash_aliases
+# NOTE: ~/.profile is linked only on Linux. ~/.bashrc is not sourced because
+# it returns early in the non-interactive bash that bass runs. bass turns the
+# aliases in ~/.bash_aliases into fish aliases.
+for file in ~/.profile ~/.bash_aliases
     if test -f $file
         bass source $file
     end
 end
+
 # NOTE: dircolors is GNU coreutils, which macOS lacks
 if type -q dircolors
     eval (dircolors -c ~/.dircolors)
