@@ -13,18 +13,13 @@ if test (uname) = Linux
 end
 
 function e
-    if not emacsclient -nw $argv
-        emacs --daemon
-        emacsclient -nw $argv
-    end
+    # NOTE: --alternate-editor='' starts a daemon only when none is running
+    emacsclient -nw --alternate-editor='' $argv
 end
 
 function egui # // cspell:disable-line
-    set nump $(ps aux | grep "emacs" | grep "daemon" | wc -l)
-    if test $nump -lt 1
-        emacs --daemon
-    end
-    emacsclient --create-frame $argv &
+    # NOTE: --alternate-editor='' starts a daemon only when none is running
+    emacsclient --create-frame --alternate-editor='' $argv &
 end
 
 function kill-emacs
