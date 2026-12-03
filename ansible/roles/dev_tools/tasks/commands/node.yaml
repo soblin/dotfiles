@@ -40,6 +40,7 @@
 
 # the node formula provides node, npm and npx
 - name: setup node(macos)
+  become: false # homebrew refuses to run as root
   when: ansible_system == 'Darwin' and which_node.rc != 0
   community.general.homebrew:
     name: node
