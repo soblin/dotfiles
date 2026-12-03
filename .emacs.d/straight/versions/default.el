@@ -60,7 +60,6 @@
  ("spinner" . "fa117f0893788f3fe24673715a6b83bb34d238dd")
  ("straight.el" . "644ba036611d5952ec49f1a8abfb6851c19ac86a")
  ("svg-lib" . "8bac472446265381f4e1f5e32b8ae2006e24f28a")
- ("tabnine" . "7c103aa9e1dd46e8507d341fee42ce30417e69f5")
  ("themes" . "53645a905dfb3055db52f5d418d5ef612027e062")
  ("transient" . "e7cae38a1fd613c5dae43a60de14a72a9b48bc9c")
  ("treepy.el" . "651e2634f01f346da9ec8a64613c51f54b444bc3")

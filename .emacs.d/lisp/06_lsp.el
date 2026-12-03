@@ -73,17 +73,6 @@
   (setq jsonrpc-default-request-timeout 3000)
   (fset #'jsonrpc--log-event #'ignore))
 
-(use-package tabnine
-  :hook ((prog-mode . tabnine-mode)
-         (text-mode . tabnine-mode)
-         (kill-emacs . tabnine-kill-process))
-  :bind (:map  tabnine-completion-map
-               ("TAB" . nil)
-               ("<tab>" . nil))
-  :config
-  (tabnine-start-process)
-  (global-tabnine-mode +1))
-
 (use-package cape
   :hook (((prog-mode
            text-mode
@@ -98,12 +87,9 @@
                          (cape-capf-super
                           (if arg
                               arg
-                            (car completion-at-point-functions))
-                          #'tabnine-completion-at-point)
+                            (car completion-at-point-functions)))
                          :sort t
                          :exclusive 'no))))))
-
-  (add-to-list 'completion-at-point-functions #'tabnine-completion-at-point)
   )
 
 (use-package orderless
