@@ -39,7 +39,7 @@
 (require '99_pine)
 
 (setq custom-file (expand-file-name "emacs-custom.el" user-emacs-directory))
-(load-file (expand-file-name "emacs-custom.el" user-emacs-directory))
+(load custom-file 'noerror)
 
 (provide 'init)
 ;;; init.el ends here
