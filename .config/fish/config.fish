@@ -3,9 +3,12 @@ set -U theme_display_cmd_duration no
 set -g theme_display_hostname no
 set -g theme_display_user no
 
-bass source ~/.profile
-bass source ~/.bashrc
-bass source ~/.bash_aliases
+# NOTE: ~/.profile and ~/.bashrc are linked only on Linux
+for file in ~/.profile ~/.bashrc ~/.bash_aliases
+    if test -f $file
+        bass source $file
+    end
+end
 # NOTE: dircolors is GNU coreutils, which macOS lacks
 if type -q dircolors
     eval (dircolors -c ~/.dircolors)

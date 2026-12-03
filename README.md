@@ -41,10 +41,9 @@ export PATH=$PATH:$HOME/.local/bin
 uv python install
 uv sync
 uv run ansible-playbook ansible/playbook.yaml --ask-become-pass
-
-echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
-chsh -s /opt/homebrew/bin/fish
 ```
+
+login shellはmacOS標準のzshのままにする．Ubuntuの`.profile`/`.bashrc`の代わりに`.zprofile`/`.zshrc`をsymlinkし，aliasは`.bash_aliases`と`.config/rcs/*.rc`をbashと共有する．tmuxの中ではUbuntuと同じくfishを使う．
 
 ## 日本語入力(Ubuntu)
 

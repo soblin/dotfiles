@@ -1,22 +1,29 @@
 - name: backup and symlink rc files and others
   include_tasks: _backup_and_symlink.yaml
   with_items:
-    - .bashrc
     - .bash_aliases
-    - .profile
-    - .dircolors
     - .config/rcs
     - .gitignore
     - .gitconfig
     - .config/peco
     - .config/wezterm
 
-- name: backup and symlink X11 files on linux
+- name: backup and symlink bash and X11 files on linux
   when: ansible_system == 'Linux'
   include_tasks: _backup_and_symlink.yaml
   with_items:
+    - .bashrc
+    - .profile
+    - .dircolors
     - .config/autostart
     - .Xmodmap
+
+- name: backup and symlink zsh files on macOS
+  when: ansible_system == 'Darwin'
+  include_tasks: _backup_and_symlink.yaml
+  with_items:
+    - .zprofile
+    - .zshrc
 
 - name: symlink claude user settings
   include_tasks: _claude_settings.yaml
