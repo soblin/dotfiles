@@ -14,6 +14,11 @@
 (use-package visual-regexp)
 (require 'visual-regexp)
 
+;;; macOS: treat Command (⌘) as Meta
+(when (eq system-type 'darwin)
+  (setq mac-command-modifier 'meta   ; emacs-mac port
+        ns-command-modifier 'meta))  ; NS build (emacs-plus, emacsformacosx)
+
 ;;; C-h for "Backspace"
 ;;; change C-h to C-? for "help"
 (define-key key-translation-map [?\C-h] [?\C-?])
