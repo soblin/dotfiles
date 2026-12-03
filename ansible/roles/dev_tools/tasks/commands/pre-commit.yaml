@@ -8,8 +8,7 @@
 - name: install pre-commit with pipx
   become: false
   when: which_pre_commit.rc != 0
-  # use the full path: ~/.local/bin may not be on PATH right after pipx setup
-  ansible.builtin.command: "{{ lookup('env','HOME') }}/.local/bin/pipx install pre-commit"
+  ansible.builtin.command: pipx install pre-commit
   args:
     creates: "{{ lookup('env','HOME') }}/.local/bin/pre-commit"
 
