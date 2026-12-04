@@ -1,6 +1,7 @@
-docker build --rm --tag mozc_ubuntu24.04 .
+# The image is based on Ubuntu 22.04. The mozc built there also runs on Ubuntu 24.04.
+docker build --rm --tag mozc_ubuntu22.04 .
 
-docker create --interactive --tty --name mozc_build mozc_ubuntu24.04
+docker create --interactive --tty --name mozc_build mozc_ubuntu22.04
 
 docker start mozc_build
 
@@ -12,6 +13,10 @@ docker cp mozc_build:/home/mozc_builder/work/mozc/src/bazel-bin/unix/mozc.zip .
 sudo apt install mozc-utils-gui emacs-mozc-bin libqt6widgets6t64 qt6-wayland qt6-qpa-plugins
 
 ibus exit
+
+# Overwrite the files of the apt packages under /usr
+sudo unzip mozc.zip -d /tmp/
+sudo cp -r /tmp/usr/ /
 
 cp -i ibus_config.textproto ~/.config/mozc/ibus_config.textproto
 
