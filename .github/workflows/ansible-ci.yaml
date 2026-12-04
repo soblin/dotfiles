@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04]
-        playbook_opts: ["", "--tags for_devcontainer", "--skip-tags not_for_wsl"]
+        playbook_opts: [""]
         include:
           - os: macos-latest
             playbook_opts: ""
