@@ -12,7 +12,7 @@
         - direnv
         - xclip
         - xsel
-        - mlocate
+        - plocate
         - htop
         - cmake
         - g++
