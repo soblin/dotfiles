@@ -1,6 +1,10 @@
 # mozc
 
-mozcで入力を切り替えた際に始めから日本語入力になっていて欲しい（デフォルトでは直接入力）．[このオプションは入ったが](https://github.com/google/mozc/issues/381)，Ubuntu22.04で入るmozcではまだ利用できない．そのため[こちら](https://zenn.dev/ikuya/articles/aa69fd1009b773)に従って上書き更新する．
+mozcで入力を切り替えた際に始めから日本語入力になっていて欲しい（デフォルトでは直接入力）．[このオプションは入ったが](https://github.com/google/mozc/issues/381)，Ubuntu22.04とUbuntu24.04のaptで入るmozc（Ubuntu24.04では2.28.4715.102）ではまだ利用できない．そのため[こちら](https://zenn.dev/ikuya/articles/aa69fd1009b773)に従って上書き更新する．手順は`build.sh`にまとめてある．
+
+Ubuntu24.04でもDockerイメージはUbuntu22.04のまま用いる．Ubuntu22.04でビルドしたmozcはUbuntu24.04でも動く．
+
+aptでmozcのパッケージが更新されると上書きしたファイルがapt版に戻るので，`build.sh`の中で`ibus-mozc`，`mozc-server`，`mozc-utils-gui`，`emacs-mozc-bin`をholdしている．
 
 Dockerfileとしては代わりに
 

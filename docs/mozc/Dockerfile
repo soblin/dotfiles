@@ -49,7 +49,7 @@ RUN apt-get install -y openjdk-17-jdk
 ## For Bazel
 ## https://docs.bazel.build/versions/master/install-ubuntu.html
 RUN apt-get install -y curl gnupg libncurses5
-RUN curl -fsSL https://bazel.build/bazel-release.pub.gpg | gpg --dearmor > bazel.gpg
+RUN curl -fsSL https://releases.bazel.build/bazel-release.pub.gpg | gpg --dearmor > bazel.gpg
 RUN mv bazel.gpg /etc/apt/trusted.gpg.d/
 RUN echo "deb [arch=amd64] https://storage.googleapis.com/bazel-apt stable jdk1.8" | tee /etc/apt/sources.list.d/bazel.list
 RUN apt-get update
@@ -78,4 +78,12 @@ RUN mkdir /home/mozc_builder/work/mozc
 RUN git clone https://github.com/google/mozc.git -b 2.29.5374.102 --single-branch --recursive
 
 WORKDIR /home/mozc_builder/work/mozc/src
+
+# WORKSPACE.bazelの中でhttps://www.post.japanpost.jp/zipcode/dl/jigyosyo/zip/jigyosyo.zipにアクセスする部分で失敗するようになっている
+# (docker container exec -it mozc_build bash で入って確認済み)
+RUN sed -i \
+    -e 's#https://www.post.japanpost.jp/zipcode/dl/kogaki/zip/ken_all.zip#https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/ken_all.zip#' \
+    -e 's#https://www.post.japanpost.jp/zipcode/dl/jigyosyo/zip/jigyosyo.zip#https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/jigyosyo.zip#' \
+    WORKSPACE.bazel
+
 ENTRYPOINT bash
