@@ -18,6 +18,9 @@ ibus exit
 sudo unzip mozc.zip -d /tmp/
 sudo cp -r /tmp/usr/ /
 
+# Keep apt from restoring the overwritten files. Undo with `sudo apt-mark unhold ...`
+sudo apt-mark hold ibus-mozc mozc-server mozc-utils-gui emacs-mozc-bin
+
 cp -i ibus_config.textproto ~/.config/mozc/ibus_config.textproto
 
 ibus write-cache
