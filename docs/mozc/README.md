@@ -6,8 +6,6 @@ Ubuntu24.04でもDockerイメージはUbuntu22.04のまま用いる．Ubuntu22.0
 
 aptでmozcのパッケージが更新されると上書きしたファイルがapt版に戻るので，`build.sh`の中で`ibus-mozc`，`mozc-server`，`mozc-utils-gui`，`emacs-mozc-bin`をholdしている．
 
-日本郵便の郵便番号データのURLは404を返すようになったので，`Dockerfile`の中で`WORKSPACE.bazel`のURLを，mozc本家のmasterと同じGitHubのミラーに差し替えている．
-
 Dockerfileとしては代わりに
 
 ```bash
