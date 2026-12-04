@@ -1,6 +1,6 @@
-docker build --rm --tag mozc_ubuntu22.04 .
+docker build --rm --tag mozc_ubuntu24.04 .
 
-docker create --interactive --tty --name mozc_build mozc_ubuntu22.04
+docker create --interactive --tty --name mozc_build mozc_ubuntu24.04
 
 docker start mozc_build
 
@@ -8,7 +8,8 @@ docker exec mozc_build bazel build package --config oss_linux -c opt
 
 docker cp mozc_build:/home/mozc_builder/work/mozc/src/bazel-bin/unix/mozc.zip .
 
-sudo apt install mozc-utils-gui emacs-mozc-bin libqt6widgets6 qt6-wayland qt6-qpa-plugins
+# libqt6widgets6t64 was libqt6widgets6 in ubuntu22
+sudo apt install mozc-utils-gui emacs-mozc-bin libqt6widgets6t64 qt6-wayland qt6-qpa-plugins
 
 ibus exit
 
