@@ -86,4 +86,11 @@ RUN sed -i \
     -e 's#https://www.post.japanpost.jp/zipcode/dl/jigyosyo/zip/jigyosyo.zip#https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/jigyosyo.zip#' \
     WORKSPACE.bazel
 
+# 2.29.5374.102のibus-mozcでは，未確定の文字をbackspaceで全部消しても最後の1文字の表示が残る．
+# 上流のhttps://github.com/google/mozc/pull/1174 の修正（preeditが空になったら空文字列で更新する）を当てる
+RUN sed -i \
+    -e '/^    engine->HidePreeditText();$/i\    IbusTextWrapper empty_text("");\n    engine->UpdatePreeditTextWithMode(&empty_text, 0);' \
+    unix/ibus/preedit_handler.cc \
+    && test "$(grep -c 'IbusTextWrapper empty_text("");' unix/ibus/preedit_handler.cc)" = 1
+
 ENTRYPOINT bash
