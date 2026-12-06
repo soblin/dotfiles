@@ -16,6 +16,6 @@
   when: ansible_system == 'Linux'
   become: false
   file:
-    path: "{{ lookup('env', 'HOME') }}.config/mozc"
+    path: "{{ lookup('env', 'HOME') }}/.config/mozc"
     state: directory
     mode: '0755'
