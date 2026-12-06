@@ -20,3 +20,6 @@ versions:
   moralerspace:
     repo: yuru7/moralerspace
     version: "v2.0.0"
+  peco:
+    repo: peco/peco
+    version: "v0.6.0"

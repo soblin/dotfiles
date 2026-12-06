@@ -4,5 +4,8 @@
     name: package
   vars:
     packages:
-      apt: [peco]
       brew: [peco]
+      binary:
+        - name: peco
+          version: "{{ versions.peco.version }}"
+          url: https://github.com/peco/peco/releases/download/{{ versions.peco.version }}/peco_{{ versions.peco.version | regex_replace('^v', '') }}_linux_amd64.tar.gz
