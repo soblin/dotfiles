@@ -1,8 +1,13 @@
 # peco
+# NOTE: the apt peco of Ubuntu 24.04 (0.5.10-1ubuntu0.24.04.x) draws escape
+# sequences as garbage in the query line, so install the GitHub release
 - name: install peco
   include_role:
     name: package
   vars:
     packages:
-      apt: [peco]
       brew: [peco]
+      binary:
+        - name: peco
+          version: "{{ versions.peco.version }}"
+          url: https://github.com/peco/peco/releases/download/{{ versions.peco.version }}/peco_{{ versions.peco.version | regex_replace('^v', '') }}_linux_amd64.tar.gz
