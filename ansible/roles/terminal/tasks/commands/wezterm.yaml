@@ -5,9 +5,31 @@
   vars:
     packages:
       cask: [wezterm]
-      deb:
-        - name: wezterm
-          version: "{{ versions.wezterm.version }}"
-          url: https://github.com/wezterm/wezterm/releases/download/{{ versions.wezterm.version }}/wezterm-{{ versions.wezterm.version }}.Ubuntu22.04.deb
-          # NOTE: the output is like "wezterm 20240203-110809-5046fc22"
-          version_regex: '[0-9]{8}-[0-9]{6}-[0-9a-f]{8}'
+
+# NOTE: the stable release (20240203-110809-5046fc22) often fails to enable
+# the IME with ibus on X11 (wezterm/wezterm#5125). The fix is only in the
+# nightly build, so install it until a stable release has the fix.
+# The nightly deb is a different package (wezterm-nightly) that conflicts
+# with wezterm, and its URL always points to the latest build, so it is not
+# pinned to a version. Run `sudo apt remove wezterm-nightly` and the playbook
+# again to update it.
+- name: install wezterm nightly
+  when: ansible_system == 'Linux'
+  block:
+    - name: remove stable wezterm
+      apt:
+        name: wezterm
+        state: absent
+
+    - name: check wezterm-nightly is installed
+      ansible.builtin.command: dpkg-query -W -f=${Status} wezterm-nightly
+      register: wezterm_nightly_status
+      failed_when: false
+      changed_when: false
+      check_mode: false
+
+    - name: dpkg install wezterm-nightly
+      when: "'install ok installed' not in wezterm_nightly_status.stdout"
+      apt:
+        deb: https://github.com/wezterm/wezterm/releases/download/nightly/wezterm-nightly.Ubuntu22.04.deb
+        state: present

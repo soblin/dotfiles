@@ -14,9 +14,12 @@ versions:
   act:
     repo: nektos/act
     version: "v0.2.89"
-  wezterm:
-    repo: wezterm/wezterm
-    version: "20240203-110809-5046fc22"
+  # NOTE: wezterm is installed from the nightly build on Linux, because the
+  # stable release does not have the X11 IME fix (wezterm/wezterm#5125).
+  # Restore this when a stable release with the fix comes out.
+  # wezterm:
+  #   repo: wezterm/wezterm
+  #   version: "20240203-110809-5046fc22"
   moralerspace:
     repo: yuru7/moralerspace
     version: "v2.0.0"
