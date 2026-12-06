@@ -1,0 +1,13 @@
+engines {
+  name : "mozc-jp"
+  longname : "Mozc"
+  layout : "default"
+  layout_variant : ""
+  layout_option : ""
+  symbol : "あ"
+  composition_mode: HIRAGANA # これが一番重要
+}
+
+mozc_renderer {
+  enabled: False # ダークテーマでは候補の色が灰色，背景が白になり見づらい
+}
