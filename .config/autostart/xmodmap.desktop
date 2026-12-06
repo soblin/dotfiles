@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Exec=xmodmap ~/.Xmodmap
+Exec=sh -c 'xmodmap "$HOME/.Xmodmap"'
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
