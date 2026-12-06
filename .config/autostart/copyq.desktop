@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=CopyQ
+Comment=Clipboard Manager
+Exec=copyq --start-server
+Icon=copyq
+Terminal=false
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+# NOTE: delay so that the tray icon appears in GNOME (hluk/CopyQ#1526)
+X-GNOME-Autostart-Delay=3
