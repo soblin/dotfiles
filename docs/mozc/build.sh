@@ -1,6 +1,9 @@
 # The image is based on Ubuntu 22.04. The mozc built there also runs on Ubuntu 24.04.
 docker build --rm --tag mozc_ubuntu22.04 .
 
+# Remove a container left by an earlier run that stopped before `docker rm`, so that `docker create` does not fail on the name
+docker rm -f mozc_build 2>/dev/null || true
+
 docker create --interactive --tty --name mozc_build mozc_ubuntu22.04
 
 docker start mozc_build
