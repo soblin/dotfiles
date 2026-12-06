@@ -17,6 +17,7 @@
     - .dircolors
     - .config/autostart
     - .Xmodmap
+    - .config/mozc
 
 - name: backup and symlink zsh files on macOS
   when: ansible_system == 'Darwin'
