@@ -1,6 +1,8 @@
 # The image is based on Ubuntu 22.04. The mozc built there also runs on Ubuntu 24.04.
 docker build --rm --tag mozc_ubuntu22.04 .
 
+docker rm -f mozc_build 2>/dev/null || true
+
 docker create --interactive --tty --name mozc_build mozc_ubuntu22.04
 
 docker start mozc_build
@@ -23,7 +25,5 @@ sudo cp -r /tmp/usr/ /
 
 # Keep apt from restoring the overwritten files. Undo with `sudo apt-mark unhold ...`
 sudo apt-mark hold ibus-mozc mozc-server mozc-utils-gui emacs-mozc-bin
-
-cp -i ibus_config.textproto ~/.config/mozc/ibus_config.textproto
 
 ibus write-cache
