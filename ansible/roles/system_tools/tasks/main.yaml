@@ -25,7 +25,7 @@
         - direnv
         - htop
         - cmake
-        # NOTE: copyq is apt only, because Gatekeeper blocks it on macOS
+        - maccy # NOTE: copyq is blocked by Gatekeeper
 
 - import_tasks: commands/tmux.yaml
 - import_tasks: commands/btm.yaml
