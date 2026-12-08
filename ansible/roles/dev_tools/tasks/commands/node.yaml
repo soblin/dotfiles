@@ -37,6 +37,7 @@
           - npm
         state: absent
         purge: true
+        autoremove: true
 
 # the node formula provides node, npm and npx
 - name: setup node(macos)
