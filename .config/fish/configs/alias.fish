@@ -54,6 +54,23 @@ function apt-unlock
     sudo rm -rf /var/lib/apt/lists/lock
 end
 
+# NOTE: macOS has no CLI to disable the built-in trackpad
+function _set-touchpad
+    if test (uname) = Darwin
+        echo "touchpad: not supported on macOS"
+    else
+        gsettings set org.gnome.desktop.peripherals.touchpad send-events $argv[1]
+    end
+end
+
+function padon
+    _set-touchpad enabled
+end
+
+function padoff
+    _set-touchpad disabled
+end
+
 function git-time
     set current_time $(LANG=C date)
     set commit "$argv ($current_time)"
