@@ -37,6 +37,8 @@
           - npm
         state: absent
         purge: true
+        # also remove the node-* packages pulled in as dependencies of the bootstrap
+        autoremove: true
 
 # the node formula provides node, npm and npx
 - name: setup node(macos)
