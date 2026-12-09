@@ -6,13 +6,8 @@
     packages:
       cask: [wezterm]
 
-# NOTE: the stable release (20240203-110809-5046fc22) often fails to enable
-# the IME with ibus on X11 (wezterm/wezterm#5125). The fix is only in the
-# nightly build, so install it until a stable release has the fix.
-# The nightly deb is a different package (wezterm-nightly) that conflicts
-# with wezterm, and its URL always points to the latest build, so it is not
-# pinned to a version. Run `sudo apt remove wezterm-nightly` and the playbook
-# again to update it.
+# NOTE: workaround for the X11 IME bug of the stable release (wezterm/wezterm#5125).
+# Not pinned to a version: run `sudo apt remove wezterm-nightly` and the playbook again to update it.
 - name: install wezterm nightly
   when: ansible_system == 'Linux'
   block:
