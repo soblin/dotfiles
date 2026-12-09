@@ -5,9 +5,26 @@
   vars:
     packages:
       cask: [wezterm]
-      deb:
-        - name: wezterm
-          version: "{{ versions.wezterm.version }}"
-          url: https://github.com/wezterm/wezterm/releases/download/{{ versions.wezterm.version }}/wezterm-{{ versions.wezterm.version }}.Ubuntu22.04.deb
-          # NOTE: the output is like "wezterm 20240203-110809-5046fc22"
-          version_regex: '[0-9]{8}-[0-9]{6}-[0-9a-f]{8}'
+
+# NOTE: workaround for the X11 IME bug of the stable release (wezterm/wezterm#5125).
+# Not pinned to a version: run `sudo apt remove wezterm-nightly` and the playbook again to update it.
+- name: install wezterm nightly
+  when: ansible_system == 'Linux'
+  block:
+    - name: remove stable wezterm
+      apt:
+        name: wezterm
+        state: absent
+
+    - name: check wezterm-nightly is installed
+      ansible.builtin.command: dpkg-query -W -f=${Status} wezterm-nightly
+      register: wezterm_nightly_status
+      failed_when: false
+      changed_when: false
+      check_mode: false
+
+    - name: dpkg install wezterm-nightly
+      when: "'install ok installed' not in wezterm_nightly_status.stdout"
+      apt:
+        deb: https://github.com/wezterm/wezterm/releases/download/nightly/wezterm-nightly.Ubuntu{{ ansible_distribution_version }}.deb
+        state: present

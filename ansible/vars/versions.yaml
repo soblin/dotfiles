@@ -14,9 +14,10 @@ versions:
   act:
     repo: nektos/act
     version: "v0.2.89"
-  wezterm:
-    repo: wezterm/wezterm
-    version: "20240203-110809-5046fc22"
+  # NOTE: restore when a stable release has the fix of wezterm/wezterm#5125.
+  # wezterm:
+  #   repo: wezterm/wezterm
+  #   version: "20240203-110809-5046fc22"
   moralerspace:
     repo: yuru7/moralerspace
     version: "v2.0.0"
