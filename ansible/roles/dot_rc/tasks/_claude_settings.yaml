@@ -28,9 +28,17 @@
         src: "{{ claude_settings_src }}"
         dest: "{{ claude_settings_dest }}"
         state: link
+      when: not claude_settings_exists.stat.islnk | default(false)
+
+    - name: check claude statusline exists
+      stat:
+        path: "{{ lookup('env', 'HOME') }}/.claude/statusline.sh"
+      register: claude_statusline_exists
+      changed_when: false
 
     - name: create symlink of claude statusline
       file:
         src: "{{ (playbook_dir + '/../.config/claude/statusline.sh') | realpath }}"
         dest: "{{ lookup('env', 'HOME') }}/.claude/statusline.sh"
         state: link
+      when: not claude_statusline_exists.stat.islnk | default(false)
