@@ -23,3 +23,4 @@ compile_commands.json
 devcontainer-lock.json
 .emacs.d/emacs-custom.el
 .claude/worktrees/
+.config/fish/fisher_records

@@ -43,12 +43,13 @@
       ansible.builtin.shell: |
         set plugins_file $__fish_config_dir/fish_plugins
         set original (cat $plugins_file)
-        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/5.0.0/functions/fisher.fish | source
         or exit 1
         fisher update
+        set installed (string lower -- (fisher list))
         set missing
         for plugin in (string lower -- (string match --regex -- '^[^\s]+$' $original))
-            contains -- $plugin $_fisher_plugins
+            contains -- $plugin $installed
             or set --append missing $plugin
         end
         if set --query missing[1]
