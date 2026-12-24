@@ -16,6 +16,12 @@ if type -q dircolors
     eval (dircolors -c ~/.dircolors)
 end
 
+# NOTE: /etc/paths.d/homebrew puts /opt/homebrew/bin after /usr/bin, so
+# /usr/bin/git wins over the Homebrew git. shellenv moves it to the front.
+if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
+end
+
 set -g -x PATH /usr/local/bin $PATH
 set -g -x PATH ~/.local/bin $PATH
 
