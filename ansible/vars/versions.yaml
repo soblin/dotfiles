@@ -7,7 +7,7 @@ versions:
     version: "v1.2.0"
   bottom:
     repo: ClementTsang/bottom
-    version: "0.15.0"
+    version: "0.16.1"
   ghq:
     repo: x-motemen/ghq
     version: "v1.12.0"
