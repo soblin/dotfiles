@@ -114,6 +114,8 @@
         "defmethod",
         "mapconcat",
         "funcall",
+        "featurep",
+        "noerror",
 
         "dired",
         "recentf",
@@ -145,6 +147,10 @@
         "popupinfo",
         "noninterruptible",
         "truename",
+        "libgccjit",
+        "mmacosx",
+        "emacsformacosx",
+        "ockerfile",
 
         "nowrap",
         "nomessage",
@@ -161,6 +167,9 @@
         "controlmaster",
 
         "direnv",
+        "envrc",
+        "postexec",
+        "shellenv",
 
         "peco",
 
@@ -169,6 +178,11 @@
 
         "norange",
         "nolist",
+        "trackpad",
+        "gsettings",
+        "padon",
+        "padoff",
+        "hluk",
 
         "ccusage",
         "bunx",
