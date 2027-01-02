@@ -52,3 +52,8 @@
 - import_tasks: commands/node.yaml
 
 - import_tasks: commands/claude.yaml
+
+- import_tasks: commands/t3.yaml
+  when: ansible_system != 'Darwin' or ansible_architecture != 'x86_64'
+
+- import_tasks: commands/codex.yaml
