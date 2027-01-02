@@ -16,3 +16,8 @@
     creates: "{{ lookup('env','HOME') }}/.local/bin/codex"
   environment:
     CODEX_NON_INTERACTIVE: "1"
+
+- name: verify codex command
+  become: false
+  ansible.builtin.command: which codex
+  changed_when: false

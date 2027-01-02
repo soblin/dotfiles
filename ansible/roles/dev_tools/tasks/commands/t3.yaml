@@ -14,3 +14,8 @@
   args:
     executable: /bin/bash
     creates: "{{ lookup('env','HOME') }}/.local/bin/t3"
+
+- name: verify t3 command
+  become: false
+  ansible.builtin.command: which t3
+  changed_when: false
